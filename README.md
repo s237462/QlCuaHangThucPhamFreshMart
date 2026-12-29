@@ -243,23 +243,44 @@ Nên dùng đường dẫn tương đối của project, ví dụ `lib/flatlaf-3
 
 ### Bước 6 — Cấu hình kết nối cơ sở dữ liệu
 
-Mở `src/config/DBConnection.java`. Bản mã nguồn hiện tại dùng ba hằng số `URL`, `USER`, `PASSWORD`. Cập nhật cấu hình cục bộ để kết nối đúng máy chủ, CSDL và tài khoản SQL Server của người cài đặt.
+Hệ thống sử dụng JDBC để kết nối Java với Microsoft SQL Server.
+Thông tin kết nối được thiết lập trong file `src/config/DBConnection.java`.
 
-Ví dụ cấu hình URL dành cho môi trường phát triển cục bộ:
+#### Thông tin kết nối mặc định
 
-```text
-jdbc:sqlserver://localhost:1433;databaseName=QLCuaHangThucPham_V2;encrypt=true;trustServerCertificate=true;loginTimeout=10;
-```
+| Thông số | Giá trị |
+|---|---|
+| Máy chủ | localhost |
+| Cổng kết nối | 1433 |
+| Cơ sở dữ liệu | QLCuaHangThucPham_V2 |
+| Tài khoản SQL Server | sa |
+| Mật khẩu | Biến môi trường DB_PASSWORD |
 
-Không commit mật khẩu thật vào repository. Khuyến nghị chuyển ba hằng số sang đọc từ biến môi trường trước khi công khai dự án. Ví dụ thay phần khai báo bằng:
+#### Thiết lập mật khẩu SQL Server trên Windows
 
-```java
-private static final String URL = System.getenv("FRESHMART_DB_URL");
-private static final String USER = System.getenv("FRESHMART_DB_USER");
-private static final String PASSWORD = System.getenv("FRESHMART_DB_PASSWORD");
-```
+1. Nhấn tổ hợp phím `Windows + R`.
+2. Nhập `sysdm.cpl` và nhấn Enter.
+3. Chọn **Advanced → Environment Variables**.
+4. Tại mục **User variables**, chọn **New**.
+5. Nhập thông tin:
+   - Variable name: `DB_PASSWORD`
+   - Variable value: Mật khẩu SQL Server trên máy đang sử dụng.
+6. Nhấn **OK** để lưu.
+7. Đóng và mở lại Eclipse.
 
-Nếu áp dụng cách này, thiết lập cả ba biến tương ứng trong môi trường hệ điều hành hoặc Eclipse Run Configurations → Environment trước khi chạy. Đây là cải tiến cấu hình được đề xuất, không phải chức năng đã có sẵn trong bản `DBConnection.java` gốc.
+#### Kiểm tra kết nối
+
+- Đảm bảo dịch vụ SQL Server đang hoạt động.
+- Đảm bảo TCP/IP được bật và cổng kết nối phù hợp.
+- Đảm bảo cơ sở dữ liệu `QLCuaHangThucPham_V2` đã được tạo.
+- Kiểm tra tài khoản và mật khẩu SQL Server.
+
+Nếu sử dụng máy chủ, cổng hoặc tài khoản khác với cấu hình mặc định,
+cần cập nhật thông tin tương ứng trong `DBConnection.java`.
+
+**Lưu ý:** Mật khẩu SQL Server được đọc từ biến môi trường
+`DB_PASSWORD` nhằm tránh công khai thông tin đăng nhập trên GitHub.
+Không cần ghi trực tiếp mật khẩu vào mã nguồn.
 
 ### Bước 7 — Khởi động
 
