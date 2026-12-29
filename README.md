@@ -273,20 +273,27 @@ Không có mật khẩu mặc định công khai dùng chung cho mọi bản cà
 
 ## Cấu hình Gemini API
 
-Có thể sử dụng các chức năng nghiệp vụ, dự báo và hỏi đáp nội bộ mà không cần Gemini API. Để bật mô hình AI trực tuyến, quản lý cần chuẩn bị API key của riêng mình.
+Có thể sử dụng các chức năng nghiệp vụ, dự báo và hỏi đáp nội bộ mà không cần Gemini API. Để bật mô hình AI trực tuyến, quản lý cần chuẩn bị API Key của riêng mình.
 
 ### Cách 1 — Cấu hình trên phần mềm (khuyến nghị)
 
-1. Mở Google AI Studio và tạo API key cho dự án của mình.
-2. Đăng nhập FreshMart bằng tài khoản quản lý.
-3. Mở **Cài đặt → Trợ lý AI**.
-4. Chọn **Nhập API key Gemini cho phiên này** tại mục Nguồn cấu hình.
-5. Nhập tên mô hình được tài khoản hỗ trợ và API key.
-6. Nhấn **Kiểm tra kết nối**, sau đó **Lưu cấu hình**.
-7. Mở **Trợ lý AI → Hỏi đáp AI**, làm mới dữ liệu và tích chọn **Sử dụng mô hình AI qua API**.
-8. Nhập câu hỏi phù hợp và xác nhận trước khi gửi dữ liệu.
+1. Truy cập [Google AI Studio](https://aistudio.google.com/api-keys).
+2. Đăng nhập bằng tài khoản Google.
+3. Chọn **Create API Key** để tạo và sao chép API Key.
+4. Đăng nhập FreshMart bằng tài khoản quản lý.
+5. Mở **Cài đặt → Trợ lý AI**.
+6. Chọn **Nhập API key Gemini cho phiên này** tại mục Nguồn cấu hình.
+7. Nhập tên mô hình được tài khoản hỗ trợ và API Key.
+8. Nhấn **Kiểm tra kết nối**, sau đó **Lưu cấu hình**.
+9. Mở **Trợ lý AI → Hỏi đáp AI**, làm mới dữ liệu và tích chọn **Sử dụng mô hình AI qua API**.
+10. Nhập câu hỏi phù hợp và xác nhận trước khi gửi dữ liệu.
 
-Khóa nhập qua giao diện chỉ có hiệu lực trong phiên đăng nhập hiện tại, không lưu vào SQL Server hay mã nguồn.
+**Lưu ý:**
+
+- API Key chỉ có hiệu lực trong phiên đăng nhập hiện tại, không lưu vào SQL Server hay mã nguồn.
+- API Key không bắt buộc để sử dụng phần mềm.
+- Khi không có API Key, hệ thống vẫn hỗ trợ dự báo nhập hàng, phân tích hạn sử dụng và hỏi đáp nội bộ.
+- Việc sử dụng Gemini API phụ thuộc vào hạn mức và quyền truy cập của tài khoản Google.
 
 ### Cách 2 — Cấu hình qua biến môi trường
 
