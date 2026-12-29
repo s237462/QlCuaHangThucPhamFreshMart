@@ -18,7 +18,7 @@ public class DBConnection {
     private static final String USER = "sa";
 
     // Nhập mật khẩu SQL Server của bạn
-    private static final String PASSWORD = "123456";
+    private static final String PASSWORD = ;
 
     // Phương thức kết nối database
     public static Connection getConnection() throws SQLException {
