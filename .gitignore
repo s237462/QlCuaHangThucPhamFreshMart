@@ -1,0 +1,21 @@
+# Java
+bin/
+*.class
+target/
+out/
+
+# Eclipse workspace
+.metadata/
+*.launch
+
+# Security
+.env
+.env.*
+secrets.properties
+config.local.properties
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
