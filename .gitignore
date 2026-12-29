@@ -1,21 +1,48 @@
 # Java
-bin/
 *.class
-target/
+bin/
 out/
+build/
+target/
 
-# Eclipse workspace
+# Eclipse
 .metadata/
+.recommenders/
 *.launch
+*.userlibraries
 
-# Security
+# Cau hinh ca nhan
 .env
 .env.*
+!.env.example
+*.local.properties
+database.properties
 secrets.properties
-config.local.properties
 
-# Logs
+# Bao mat
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+secrets/
+credentials.json
+
+# SQL Server
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.trn
+
+# File tam
 *.log
+*.tmp
+*.zip
+*.rar
+*.7z
 
-# Windows
+# He dieu hanh
+.DS_Store
 Thumbs.db
+Desktop.ini
